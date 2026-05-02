@@ -1,0 +1,86 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youngest CEO Collection and Nails</title>
+
+<style>
+body {font-family: Arial; margin:0; background:#f5f5f5;}
+header {background:black; color:gold; text-align:center; padding:15px;}
+.products {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; padding:20px;}
+.card {background:white; padding:15px; border-radius:10px; text-align:center;}
+button {background:black; color:white; border:none; padding:10px; cursor:pointer;}
+.cart {position:fixed; top:10px; right:10px; background:gold; padding:10px; border-radius:10px;}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Youngest CEO Collection and Nails</h1>
+<p>Quality never goes out of style</p>
+</header>
+
+<div class="cart">
+🛒 Cart: <span id="cart-count">0</span>
+</div>
+
+<div class="products">
+
+<div class="card">
+<h3>Men Shirt</h3>
+<p>GHS 120</p>
+<button onclick="addToCart('Men Shirt',120)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>Jeans</h3>
+<p>GHS 180</p>
+<button onclick="addToCart('Jeans',180)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>Perfume</h3>
+<p>GHS 150</p>
+<button onclick="addToCart('Perfume',150)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>Shoes</h3>
+<p>GHS 250</p>
+<button onclick="addToCart('Shoes',250)">Add to Cart</button>
+</div>
+
+</div>
+
+<div style="text-align:center; padding:20px;">
+<button onclick="checkout()">Checkout via WhatsApp</button>
+</div>
+
+<script>
+let cart = [];
+function addToCart(name, price){
+    cart.push({name, price});
+    document.getElementById("cart-count").innerText = cart.length;
+}
+
+function checkout(){
+    let message = "Hello, I want to order:%0A";
+    let total = 0;
+
+    cart.forEach(item => {
+        message += item.name + " - GHS " + item.price + "%0A";
+        total += item.price;
+    });
+
+    message += "Total: GHS " + total;
+
+    window.open("https://wa.me/233209454414?text=" + message);
+}
+</script>
+
+</body>
+</html>
